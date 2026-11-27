@@ -10,3 +10,19 @@ class AppColores {
   static const textoSuave = Color(0xFF7A8095);
   static const error = Color(0xFFD64545);
 }
+
+ThemeData construirTema() {
+  final esquema = ColorScheme.fromSeed(
+    seedColor: AppColores.primario,
+    primary: AppColores.primario,
+    surface: AppColores.fondo,
+    error: AppColores.error,
+  );
+
+  return ThemeData(
+    useMaterial3: true,
+    colorScheme: esquema,
+    scaffoldBackgroundColor: AppColores.fondo,
+    shadowColor: Colors.transparent,
+  );
+}

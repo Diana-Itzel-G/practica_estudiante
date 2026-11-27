@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'cubit/estudiantes_cubit.dart';
 import 'screens/estudiantes_page.dart';
 import 'services/estudiante_service.dart';
+import 'theme/app_theme.dart';
 
 void main() {
   runApp(const MyApp());
@@ -18,10 +19,7 @@ class MyApp extends StatelessWidget {
       title: 'Práctica Cubit',
       debugShowCheckedModeBanner: false,
 
-      theme: ThemeData(
-        colorSchemeSeed: Colors.indigo,
-        useMaterial3: true,
-      ),
+      theme: construirTema(),
 
       home: BlocProvider(
         create: (_) => EstudiantesCubit(
