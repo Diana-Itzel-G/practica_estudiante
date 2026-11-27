@@ -57,7 +57,11 @@ class EstudiantesPage extends StatelessWidget {
           }
 
           if (state is EstudiantesVacio) {
-            return const Center(child: Text('No hay estudiantes registrados'));
+            return const _Mensaje(
+              icono: Icons.person_search_outlined,
+              titulo: 'Lista vacía',
+              texto: 'No hay estudiantes registrados',
+            );
           }
 
           if (state is EstudiantesError) {
