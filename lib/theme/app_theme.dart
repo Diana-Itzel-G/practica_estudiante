@@ -36,5 +36,15 @@ ThemeData construirTema() {
         fontWeight: FontWeight.w700,
       ),
     ),
+    cardTheme: CardThemeData(
+      color: AppColores.superficie,
+      elevation: 0,
+      surfaceTintColor: Colors.transparent,
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: AppColores.borde),
+      ),
+    ),
   );
 }
