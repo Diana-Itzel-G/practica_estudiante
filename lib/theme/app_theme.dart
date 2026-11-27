@@ -77,5 +77,13 @@ ThemeData construirTema() {
       bodyMedium: TextStyle(color: AppColores.texto),
       bodySmall: TextStyle(color: AppColores.textoSuave),
     ),
+    progressIndicatorTheme: const ProgressIndicatorThemeData(
+      color: AppColores.primario,
+    ),
+    dividerTheme: const DividerThemeData(
+      color: AppColores.borde,
+      thickness: 1,
+      space: 1,
+    ),
   );
 }
