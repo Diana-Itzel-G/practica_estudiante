@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../cubit/estudiantes_cubit.dart';
 import '../cubit/estudiantes_state.dart';
-
 import '../theme/app_theme.dart';
 
 class EstudiantesPage extends StatelessWidget {
@@ -53,7 +52,9 @@ class EstudiantesPage extends StatelessWidget {
           }
 
           if (state is EstudiantesCarga) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
           }
 
           if (state is EstudiantesVacio) {
@@ -74,7 +75,10 @@ class EstudiantesPage extends StatelessWidget {
                 onPressed: () {
                   context.read<EstudiantesCubit>().cargarEstudiantes();
                 },
-                icon: const Icon(Icons.refresh_rounded, size: 18),
+                icon: const Icon(
+                  Icons.refresh_rounded,
+                  size: 18,
+                ),
                 label: const Text('Reintentar'),
               ),
             );
@@ -92,7 +96,9 @@ class EstudiantesPage extends StatelessWidget {
                     vertical: 6,
                   ),
                   child: ListTile(
-                    leading: CircleAvatar(child: Text('${estudiante.id}')),
+                    leading: CircleAvatar(
+                      child: Text('${estudiante.id}'),
+                    ),
                     title: Text(estudiante.nombre),
                     subtitle: Text(
                       '${estudiante.correo}\n${estudiante.ciudad}',
@@ -107,7 +113,6 @@ class EstudiantesPage extends StatelessWidget {
           return const SizedBox();
         },
       ),
-
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
           context.read<EstudiantesCubit>().cargarEstudiantes();
@@ -119,14 +124,21 @@ class EstudiantesPage extends StatelessWidget {
   }
 }
 
-/// Número de estudiantes en una etiqueta de color suave.
+/// Número de estudiantes en una etiqueta.
 class _Contador extends StatelessWidget {
-  const _Contador({required this.total});
+  const _Contador({
+    required this.total,
+  });
+
   final int total;
+
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 9,
+        vertical: 2,
+      ),
       decoration: BoxDecoration(
         color: AppColores.primario.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(100),
@@ -143,15 +155,22 @@ class _Contador extends StatelessWidget {
   }
 }
 
+/// Estado sin lista: icono grande, título y texto centrados.
 class _Mensaje extends StatelessWidget {
   const _Mensaje({
     required this.icono,
     required this.titulo,
     required this.texto,
+    this.color = AppColores.primario,
+    this.accion,
   });
+
   final IconData icono;
   final String titulo;
   final String texto;
+  final Color color;
+  final Widget? accion;
+
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -165,12 +184,18 @@ class _Mensaje extends StatelessWidget {
               height: 88,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: AppColores.primario.withValues(alpha: 0.10),
+                color: color.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
-              child: Icon(icono, size: 42, color: AppColores.primario),
+              child: Icon(
+                icono,
+                size: 42,
+                color: color,
+              ),
             ),
+
             const SizedBox(height: 18),
+
             Text(
               titulo,
               style: const TextStyle(
@@ -179,12 +204,21 @@ class _Mensaje extends StatelessWidget {
                 fontWeight: FontWeight.w700,
               ),
             ),
+
             const SizedBox(height: 6),
+
             Text(
               texto,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColores.textoSuave),
+              style: const TextStyle(
+                color: AppColores.textoSuave,
+              ),
             ),
+
+            if (accion != null) ...[
+              const SizedBox(height: 18),
+              accion!,
+            ],
           ],
         ),
       ),
