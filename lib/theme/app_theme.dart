@@ -72,5 +72,10 @@ ThemeData construirTema() {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
     ),
+    iconTheme: const IconThemeData(color: AppColores.textoSuave),
+    textTheme: const TextTheme(
+      bodyMedium: TextStyle(color: AppColores.texto),
+      bodySmall: TextStyle(color: AppColores.textoSuave),
+    ),
   );
 }
