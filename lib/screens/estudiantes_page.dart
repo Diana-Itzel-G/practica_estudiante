@@ -45,7 +45,11 @@ class EstudiantesPage extends StatelessWidget {
       body: BlocBuilder<EstudiantesCubit, EstudiantesState>(
         builder: (context, state) {
           if (state is EstudiantesInicial) {
-            return const Center(child: Text('Presiona el botón para comenzar'));
+            return const _Mensaje(
+              icono: Icons.school_outlined,
+              titulo: 'Sin datos todavía',
+              texto: 'Presiona el botón para cargar los estudiantes',
+            );
           }
 
           if (state is EstudiantesCarga) {
@@ -133,6 +137,55 @@ class _Contador extends StatelessWidget {
           color: AppColores.primario,
           fontSize: 13,
           fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+}
+
+class _Mensaje extends StatelessWidget {
+  const _Mensaje({
+    required this.icono,
+    required this.titulo,
+    required this.texto,
+  });
+  final IconData icono;
+  final String titulo;
+  final String texto;
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 88,
+              height: 88,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: AppColores.primario.withValues(alpha: 0.10),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icono, size: 42, color: AppColores.primario),
+            ),
+            const SizedBox(height: 18),
+            Text(
+              titulo,
+              style: const TextStyle(
+                color: AppColores.texto,
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              texto,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: AppColores.textoSuave),
+            ),
+          ],
         ),
       ),
     );
