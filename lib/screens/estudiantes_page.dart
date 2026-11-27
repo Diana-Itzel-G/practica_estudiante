@@ -91,21 +91,83 @@ class EstudiantesPage extends StatelessWidget {
                 final estudiante = state.estudiantes[index];
 
                 return Card(
-                  margin: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
+  margin: const EdgeInsets.symmetric(
+    horizontal: 12,
+    vertical: 6,
+  ),
+  child: Padding(
+    padding: const EdgeInsets.all(16),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        CircleAvatar(
+          radius: 24,
+          child: Text('${estudiante.id}'),
+        ),
+
+        const SizedBox(width: 16),
+
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                estudiante.nombre,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: AppColores.texto,
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              Row(
+                children: [
+                  const Icon(
+                    Icons.email_outlined,
+                    size: 16,
+                    color: AppColores.textoSuave,
                   ),
-                  child: ListTile(
-                    leading: CircleAvatar(
-                      child: Text('${estudiante.id}'),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      estudiante.correo,
+                      style: const TextStyle(
+                        color: AppColores.textoSuave,
+                      ),
                     ),
-                    title: Text(estudiante.nombre),
-                    subtitle: Text(
-                      '${estudiante.correo}\n${estudiante.ciudad}',
-                    ),
-                    isThreeLine: true,
                   ),
-                );
+                ],
+              ),
+
+              const SizedBox(height: 6),
+
+              Row(
+                children: [
+                  const Icon(
+                    Icons.location_on_outlined,
+                    size: 16,
+                    color: AppColores.textoSuave,
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      estudiante.ciudad,
+                      style: const TextStyle(
+                        color: AppColores.textoSuave,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  ),
+);
               },
             );
           }
