@@ -65,21 +65,17 @@ class EstudiantesPage extends StatelessWidget {
           }
 
           if (state is EstudiantesError) {
-            return Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.error_outline, size: 48, color: Colors.red),
-                  const SizedBox(height: 8),
-                  Text(state.mensaje, textAlign: TextAlign.center),
-                  const SizedBox(height: 12),
-                  ElevatedButton(
-                    onPressed: () {
-                      context.read<EstudiantesCubit>().cargarEstudiantes();
-                    },
-                    child: const Text('Reintentar'),
-                  ),
-                ],
+            return _Mensaje(
+              icono: Icons.cloud_off_outlined,
+              titulo: 'Algo salió mal',
+              texto: state.mensaje,
+              color: AppColores.error,
+              accion: OutlinedButton.icon(
+                onPressed: () {
+                  context.read<EstudiantesCubit>().cargarEstudiantes();
+                },
+                icon: const Icon(Icons.refresh_rounded, size: 18),
+                label: const Text('Reintentar'),
               ),
             );
           }
